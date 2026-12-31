@@ -1125,7 +1125,7 @@
   const siteHead = $('#siteHead');
   const progressBar = $('#progressBar');
   const railLinks = $$('.rail__link');
-  const sections = ['hero', 'reader', 'philosopher', 'quiet', 'soundtrack', 'year']
+  const sections = ['hero', 'reader', 'philosopher', 'quiet', 'soundtrack', 'recette', 'year']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const parallaxItems = $$('.parallax');

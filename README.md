@@ -1,6 +1,6 @@
 # For Houba — A New Year's Book of Hours
 
-An interactive New Year's keepsake for Houba Chahmi: an illuminated midnight manuscript in four chapters plus a mixtape interlude, built as a static site for GitHub Pages. No backend, no build step, no tracking. Everything on the page (photos, fonts, music) is self-contained; the only external links are the optional YouTube cards in the mixtape section, and they load nothing until clicked.
+An interactive New Year's keepsake for Houba Chahmi: an illuminated midnight manuscript in four chapters plus two interludes — a mixtape and la recette du bonheur — built as a static site for GitHub Pages. No backend, no build step, no tracking. Everything on the page (photos, fonts, music) is self-contained; the only external links are the optional YouTube cards in the mixtape section, and they load nothing until clicked.
 
 **Live concept:** open the leather-bound cover, then move through
 
@@ -8,7 +8,8 @@ An interactive New Year's keepsake for Houba Chahmi: an illuminated midnight man
 2. **The Philosopher** — a portrait by the winter sea and the *Quiet Oracle*, a wheel that turns through four cited Stoic passages (Marcus Aurelius, Epictetus, Seneca), each paired with a wish for her.
 3. **The Quiet** — a parchment interlude with a guided 4-4-6 breathing ritual and an optional "set a worry adrift" paper boat that sails off on a small tide.
 4. **Interlude: Her Music** — a cassette-and-player mixtape with three original tracks synthesized live in the browser: *Raï for Houba* (darbuka, mandole, gasba-style lead), *Chocolat bounce* (marimba, woodblock, claps) and *Quiet Hours* (the ambient pad). Below it, "her own playlist" links out to the real songs: Cheba Warda ("Galbi Khasah Molah", "Gariha Tebrad"), Annie Cordy's "Cho Ka Ka O (Chaud Cacao)" and Lartiste's "Chocolat".
-5. **The Year Ahead** — six clickable stars that light a constellation and reveal six wishes. Light all six and the final letter unlocks.
+5. **Interlude: La Recette du Bonheur** — a taped-in recipe card built around the picture she sent once, with her verdict that the recipe for happiness is the dessert she made herself: a bowl of strawberries, banana, kiwi and pink cream on her study desk, her pink arrow running straight past the *La Recette du Bonheur* poster to the bowl. The card retells the scene and writes the recipe out properly.
+6. **The Year Ahead** — six clickable stars that light a constellation and reveal six wishes. Light all six and the final letter unlocks.
 
 ## Preview locally
 
@@ -69,7 +70,7 @@ houba-new-year/
 │   ├── css/style.css           # Design tokens, layout, motion, responsive, print
 │   ├── js/app.js               # Interactions (vanilla JS, no dependencies)
 │   ├── fonts/                  # Self-hosted woff2 (Bodoni Moda, EB Garamond, La Belle Aurore)
-│   └── img/                    # Cropped photos (jpg + webp + 720w webp) and favicon
+│   └── img/                    # Photos (jpg + webp + 720w webp), the recipe photo, and favicon
 ├── .github/workflows/pages.yml # Optional GitHub Actions Pages deploy
 ├── .nojekyll
 └── README.md
@@ -78,14 +79,14 @@ houba-new-year/
 ## Customizing
 
 - **Words:** all copy lives in `index.html`. The six constellation wishes and the four oracle quotes/wishes live in the `WISHES` and `oracles` arrays at the top of their sections in `assets/js/app.js`.
-- **Photos:** replace files in `assets/img/` keeping the same names, or update the `<source srcset>` / `<img src>` pairs in `index.html`.
+- **Photos:** replace files in `assets/img/` keeping the same names, or update the `<source srcset>` / `<img src>` pairs in `index.html`. The recipe picture is `assets/img/houba-recette.jpg` / `.webp` (363 × 630, the original size she sent) and lives in the `<article class="recipe">` block in `index.html`.
 - **Colors and type:** edit the custom properties at the top of `assets/css/style.css`.
 - **Breathing rhythm:** durations are in the `PHASES` array in `assets/js/app.js` (currently 4 s in, 4 s hold, 6 s out, three cycles).
 - **Music:** the `Sound` module in `assets/js/app.js` holds everything audible. Track titles, side labels and blurbs are in `TRACK_META`; melodies are the `LEAD` arrays in `playRai` / `playChocolat`; tempos are the numbers passed to `startClock` (96 bpm raï, 106 bpm chocolat). The default track is `selected = 'rai'`. The playlist cards live in the `<aside class="playlist">` in `index.html`.
 
 ## Credits
 
-- Photos: provided by Houba (cropped from her own pictures).
+- Photos: provided by Houba (cropped from her own pictures). The recipe photo (`houba-recette.*`) is the picture she sent, kept as sent and only re-encoded to JPEG/WebP.
 - Fonts: Bodoni Moda, EB Garamond and La Belle Aurore, all under the SIL Open Font License, self-hosted from Google Fonts.
 - Quotations: Marcus Aurelius, *Meditations* (V.16, IV.3); Epictetus, *Enchiridion* (V); Seneca, *Letters to Lucilius* (XIII). Public domain; translations are classic and lightly modernized.
 - The three folio tales, the oracle wishes, the constellation wishes and the final letter were written for this site.

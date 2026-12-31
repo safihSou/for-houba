@@ -2576,6 +2576,231 @@ body.is-open .rail { opacity: 1; }
 }
 
 /* ==========================================================================
+   Interlude II — La Recette du Bonheur
+   ========================================================================== */
+.recette {
+  background:
+    radial-gradient(50% 44% at 12% 16%, rgba(216, 166, 87, 0.2), transparent 70%),
+    radial-gradient(46% 50% at 90% 78%, rgba(200, 72, 124, 0.16), transparent 72%),
+    linear-gradient(180deg, #0c1428 0%, #1b1327 36%, #241523 64%, #0a1124 100%);
+}
+.recette::before {
+  content: "";
+  position: absolute;
+  left: -310px;
+  bottom: -300px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 205, 140, 0.12);
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(240, 205, 140, 0.08) 0 1px, transparent 1px 15px);
+  -webkit-mask-image: radial-gradient(circle at 60% 40%, #000 12%, transparent 70%);
+  mask-image: radial-gradient(circle at 60% 40%, #000 12%, transparent 70%);
+  pointer-events: none;
+}
+.recette .chapter__roman {
+  font-size: 1.02rem;
+  padding-right: 16px;
+}
+
+.recipe {
+  --r-ink: #1d2339;
+  --r-ink-soft: rgba(29, 35, 57, 0.82);
+  --r-berry: #9c3159;
+  --r-rule: rgba(116, 82, 38, 0.3);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(28px, 4.4vw, 62px);
+  padding: clamp(28px, 3.6vw, 52px) clamp(24px, 3.8vw, 58px) clamp(28px, 3.4vw, 48px);
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 20%),
+    radial-gradient(70% 55% at 8% 0%, #fbf4e4 0%, transparent 62%),
+    radial-gradient(60% 60% at 100% 100%, rgba(210, 170, 112, 0.35), transparent 70%),
+    linear-gradient(160deg, #f5ebd7 0%, #efe1c6 52%, #e6d4b3 100%);
+  color: var(--r-ink);
+  box-shadow:
+    0 60px 110px -50px rgba(0, 0, 0, 0.95),
+    0 20px 40px -22px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 250, 235, 0.85),
+    inset 0 0 0 1px rgba(255, 250, 238, 0.4);
+  rotate: -0.4deg;
+}
+.recipe::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(120, 86, 40, 0.24);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* Washi tape --------------------------------------------------------------- */
+.recipe__tape {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  width: 104px;
+  height: 27px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 42%),
+    linear-gradient(90deg, rgba(236, 156, 192, 0.88), rgba(248, 205, 223, 0.94) 46%, rgba(232, 152, 188, 0.86));
+  clip-path: polygon(0 9%, 4% 0, 100% 4%, 97% 26%, 100% 50%, 97% 76%, 100% 100%, 0 94%, 3% 70%, 0 46%, 3% 24%);
+  filter: drop-shadow(0 3px 4px rgba(46, 24, 12, 0.3));
+  opacity: 0.94;
+  pointer-events: none;
+}
+.recipe__tape--card {
+  top: -12px;
+  right: clamp(22px, 5vw, 70px);
+  width: 92px;
+  height: 24px;
+  rotate: 34deg;
+}
+.recipe__tape--photo {
+  top: -14px;
+  left: 50%;
+  translate: -50% 0;
+  rotate: -3.5deg;
+}
+
+/* The photo, taped in like a keepsake ------------------------------------- */
+.recipe__photo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+.recipe__print {
+  position: relative;
+  width: min(100%, 318px);
+  padding: 12px 12px 0;
+  background: linear-gradient(160deg, #fffaf0, #f4e9d4 68%, #e9d9bc);
+  box-shadow:
+    0 34px 54px -26px rgba(40, 24, 8, 0.72),
+    0 8px 16px -6px rgba(40, 24, 8, 0.28),
+    inset 0 0 0 1px rgba(255, 252, 244, 0.7);
+  rotate: -1.8deg;
+  transition: rotate 0.55s var(--ease-out), translate 0.55s var(--ease-out), box-shadow 0.55s var(--ease-out);
+}
+.recipe__photo:hover .recipe__print {
+  rotate: -0.5deg;
+  translate: 0 -5px;
+  box-shadow:
+    0 40px 60px -26px rgba(40, 24, 8, 0.78),
+    0 10px 18px -6px rgba(40, 24, 8, 0.3),
+    inset 0 0 0 1px rgba(255, 252, 244, 0.7);
+}
+.recipe__print picture {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #2a2238;
+}
+.recipe__print picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(40, 22, 8, 0.35), inset 0 0 34px rgba(40, 22, 8, 0.22);
+}
+.recipe__print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 363 / 630;
+  object-fit: cover;
+}
+.recipe__caption {
+  max-width: 17em;
+  margin: 20px 0 0;
+  font-size: 1.36rem;
+  line-height: 1.18;
+  text-align: center;
+  color: var(--r-berry);
+  rotate: -1.2deg;
+  text-wrap: balance;
+}
+
+/* The recipe text ---------------------------------------------------------- */
+.recipe__body {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.recipe__hand {
+  display: inline-block;
+  margin: 0 0 10px;
+  font-size: clamp(1.32rem, 1.9vw, 1.56rem);
+  line-height: 1.1;
+  color: var(--r-berry);
+  rotate: -1.6deg;
+  transform-origin: left center;
+}
+.recipe__body h3 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.95rem, 2.9vw, 2.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--r-ink);
+  text-wrap: balance;
+}
+.recipe__body h3 em {
+  font-style: italic;
+  color: var(--wax);
+}
+.recipe__body > p:not(.hand) {
+  margin: 0 0 14px;
+  max-width: 36em;
+  font-size: 1.1rem;
+  line-height: 1.64;
+  color: var(--r-ink-soft);
+}
+.recipe__body > p em {
+  font-style: italic;
+  color: var(--r-ink);
+}
+.recipe__notes {
+  margin: 22px 0 20px;
+  border-top: 1px solid var(--r-rule);
+}
+.recipe__note {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0 11px;
+  border-bottom: 1px dashed var(--r-rule);
+}
+.recipe__note dt {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--wax);
+}
+.recipe__note dd {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.5;
+  color: var(--r-ink-soft);
+}
+.recipe__sign {
+  display: inline-block;
+  margin: 0;
+  font-size: clamp(1.44rem, 2.1vw, 1.72rem);
+  line-height: 1.15;
+  color: var(--r-berry);
+  rotate: -1.3deg;
+  transform-origin: left center;
+}
+
+/* ==========================================================================
    Chapter IV — The Year Ahead
    ========================================================================== */
 .finale {
@@ -3023,6 +3248,9 @@ body.is-open .progress { opacity: 1; }
   .mixtape { grid-template-columns: 1fr; gap: 34px; }
   .cassette { max-width: 400px; }
   .playlist { grid-template-columns: 1fr; gap: 26px; }
+  .recipe { grid-template-columns: 1fr; gap: 36px; padding: 36px 28px 38px; }
+  .recipe__print { width: min(100%, 310px); }
+  .recipe__body { width: 100%; max-width: 40em; margin-inline: auto; }
 }
 @media (max-width: 900px) {
   .hero { min-height: auto; padding: calc(var(--head-h) + 48px) 0 64px; }
@@ -3051,6 +3279,19 @@ body.is-open .progress { opacity: 1; }
   .breath__desc { min-height: 0; }
   .boat-form label { text-align: left; }
   .site-head__meta { display: none; }
+  .recette::before { left: -360px; bottom: -380px; opacity: 0.6; }
+  .recipe { padding: 30px 20px; gap: 30px; rotate: 0deg; }
+  .recipe__tape { width: 88px; height: 23px; }
+  .recipe__tape--photo { top: -12px; }
+  .recipe__print { padding: 10px 10px 0; }
+  .recipe__caption { margin-top: 16px; font-size: 1.24rem; }
+  .recipe__hand { font-size: 1.3rem; }
+  .recipe__body h3 { font-size: 1.9rem; }
+  .recipe__body > p:not(.hand) { font-size: 1.05rem; line-height: 1.62; }
+  .recipe__note { grid-template-columns: 90px minmax(0, 1fr); gap: 12px; }
+  .recipe__note dt { font-size: 1.02rem; }
+  .recipe__note dd { font-size: 1rem; }
+  .recipe__sign { font-size: 1.46rem; }
 }
 @media (max-width: 480px) {
   :root { --head-h: 66px; --gutter: 20px; }
@@ -3154,6 +3395,17 @@ body.is-open .progress { opacity: 1; }
   .volume { flex-basis: 100%; }
   .play-card { padding: 18px 18px 16px; }
   .play-card__title { font-size: 1.4rem; }
+  .recipe { padding: 28px 15px; gap: 28px; }
+  .recipe__print { width: min(100%, 286px); padding: 9px 9px 0; }
+  .recipe__tape { width: 80px; height: 21px; }
+  .recipe__tape--photo { top: -11px; }
+  .recipe__tape--card { right: 18px; width: 74px; height: 20px; }
+  .recipe__caption { font-size: 1.2rem; }
+  .recipe__hand { font-size: 1.26rem; }
+  .recipe__body h3 { font-size: 1.72rem; }
+  .recipe__body > p:not(.hand) { font-size: 1.03rem; }
+  .recipe__note { grid-template-columns: 1fr; gap: 2px; padding: 9px 0 10px; }
+  .recipe__sign { font-size: 1.4rem; }
 }
 @media (max-height: 640px) {
   .threshold { gap: 12px; padding: 14px; }
@@ -3186,7 +3438,7 @@ body.is-open .progress { opacity: 1; }
 @media print {
   .threshold, .site-head, .rail, .progress, .grain, #dust, .scroll-cue { display: none !important; }
   body { background: #fff; color: #111; overflow: visible !important; }
-  .chapter, .hero, .foot, .finale { background: #fff !important; color: #111 !important; }
+  .chapter, .hero, .foot, .finale, .recette { background: #fff !important; color: #111 !important; }
   .js .reveal, .js .hero-enter { opacity: 1 !important; transform: none !important; }
   .chapter h2, .chapter__aside, .reader__copy p, .philosopher__content > p, .quiet__content > p, .letter__body, .wish__text { color: #111 !important; }
   .plate { display: none; }
@@ -3198,4 +3450,9 @@ body.is-open .progress { opacity: 1; }
   .playlist__list li { margin-bottom: 10px; break-inside: avoid; }
   .soundtrack .mixtape, .soundtrack .now, .soundtrack .play-card { background: #fff !important; border-color: #bbb !important; box-shadow: none !important; }
   .soundtrack h3, .soundtrack .now__title, .soundtrack .play-card__title, .soundtrack .mixtape__intro, .soundtrack .now__desc, .soundtrack .play-card__note, .soundtrack .play-card__artist, .soundtrack .play-card__go, .soundtrack .playlist__head p:last-child { color: #111 !important; }
+  .recette::before, .recipe::before, .recipe__tape { display: none !important; }
+  .recipe { display: block !important; rotate: none !important; padding: 0 !important; background: #fff !important; box-shadow: none !important; border: 0 !important; }
+  .recipe__photo { width: 250px; margin: 0 0 18px !important; break-inside: avoid; }
+  .recipe__print { rotate: none !important; box-shadow: none !important; border: 1px solid #bbb; }
+  .recipe__body h3, .recipe__body h3 em, .recipe__body > p, .recipe__body > p em, .recipe__note dt, .recipe__note dd, .recipe__caption, .recipe__sign, .recipe__hand { color: #111 !important; }
 }
