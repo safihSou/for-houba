@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy New Year, Houba — A Book of Hours</title>
+  <meta name="description" content="A small interactive New Year's book of hours for Houba Chahmi: four chapters of stories, philosophy, calm, and wishes for the year ahead.">
+  <meta name="theme-color" content="#0a1124">
+  <meta property="og:title" content="Happy New Year, Houba — A Book of Hours">
+  <meta property="og:description" content="A small interactive New Year's book of hours, made for Houba.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#reader">Skip to the book</a>
+
+  <!-- Icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-star4" viewBox="0 0 24 24">
+        <path d="M12 0c.7 7.2 4.8 11.3 12 12-7.2.7-11.3 4.8-12 12-.7-7.2-4.8-11.3-12-12C7.2 11.3 11.3 7.2 12 0Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-star8" viewBox="0 0 24 24">
+        <path d="M12 0c.7 7.2 4.8 11.3 12 12-7.2.7-11.3 4.8-12 12-.7-7.2-4.8-11.3-12-12C7.2 11.3 11.3 7.2 12 0Z" fill="currentColor"/>
+        <path d="M12 0c.7 7.2 4.8 11.3 12 12-7.2.7-11.3 4.8-12 12-.7-7.2-4.8-11.3-12-12C7.2 11.3 11.3 7.2 12 0Z" fill="currentColor" transform="rotate(45 12 12) scale(.72)" transform-origin="12 12"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 3v17m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sound-on" viewBox="0 0 24 24">
+        <path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M15 9.2c1.4 1.5 1.4 4.1 0 5.6M17.8 6.6c3 3 3 7.8 0 10.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-sound-off" viewBox="0 0 24 24">
+        <path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-quill" viewBox="0 0 24 24">
+        <path d="M20.5 3.2c-6.3-.2-11 2.4-13.4 7.2-1 2-1.3 4.4-1 6.7 2.2-.8 4-2.3 5.5-4.2M20.5 3.2c-1 6.7-4.8 11.2-11 13.2M4.5 20.5l3.1-3.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-wheel" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1" opacity=".65"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- Threshold: the closed book -->
+  <div class="threshold" id="threshold" role="dialog" aria-modal="true" aria-label="Open your New Year's book">
+    <div class="threshold__sky" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <p class="threshold__hint"><span class="threshold__hint-line"></span>a little book has arrived for you<span class="threshold__hint-line"></span></p>
+    <div class="threshold__stage">
+      <div class="book" id="book">
+        <div class="book__inside" aria-hidden="true">
+          <div class="book__endpaper">
+            <span class="book__endpaper-kicker">for the turning of the year</span>
+            <span class="book__endpaper-word">Bonne<br><em>année</em></span>
+            <svg class="book__endpaper-star"><use href="#i-star8"/></svg>
+            <span class="book__endpaper-year">MMXXVII</span>
+          </div>
+        </div>
+        <div class="book__front" id="bookFront">
+          <div class="book__spine" aria-hidden="true"></div>
+          <div class="book__frame">
+            <span class="book__micro">New Year's Eve · MMXXVII</span>
+            <div class="book__crest" aria-hidden="true">
+              <span></span><svg><use href="#i-star8"/></svg><span></span>
+            </div>
+            <p class="book__for">A book of hours for</p>
+            <p class="book__name">Houba</p>
+            <p class="book__sub">A New Year's wish in four chapters</p>
+            <div class="book__rule" aria-hidden="true"></div>
+            <p class="book__edition">Chahmi</p>
+          </div>
+          <button class="seal" id="openBook" type="button" aria-label="Open the book">
+            <span class="seal__wax">
+              <span class="seal__ring"></span>
+              <span class="seal__letter">H</span>
+            </span>
+            <span class="seal__label">open</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <p class="threshold__foot">for the reader, the thinker, and the keeper of quiet hours</p>
+  </div>
+
+  <header class="site-head" id="siteHead">
+    <a class="brand" href="#hero" aria-label="For Houba — back to the first page">
+      <svg class="brand__star" aria-hidden="true"><use href="#i-star8"/></svg>
+      <span class="brand__name">For Houba</span>
+    </a>
+    <div class="site-head__right">
+      <span class="site-head__meta" aria-hidden="true">A New Year's Book of Hours</span>
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn ambient sound on">
+        <svg class="sound-btn__on" aria-hidden="true"><use href="#i-sound-on"/></svg>
+        <svg class="sound-btn__off" aria-hidden="true"><use href="#i-sound-off"/></svg>
+        <span class="sound-btn__text">Sound off</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Chapters">
+    <span class="rail__line" aria-hidden="true"></span>
+    <a href="#hero" class="rail__link is-active" data-rail="hero"><span class="rail__dot"></span><span class="rail__label">Opening</span></a>
+    <a href="#reader" class="rail__link" data-rail="reader"><span class="rail__dot"></span><span class="rail__label">I · The Reader</span></a>
+    <a href="#philosopher" class="rail__link" data-rail="philosopher"><span class="rail__dot"></span><span class="rail__label">II · The Philosopher</span></a>
+    <a href="#quiet" class="rail__link" data-rail="quiet"><span class="rail__dot"></span><span class="rail__label">III · The Quiet</span></a>
+    <a href="#year" class="rail__link" data-rail="year"><span class="rail__dot"></span><span class="rail__label">IV · The Year Ahead</span></a>
+  </nav>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__sky" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <g class="hero__constellation" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M1050 120 1120 190 1210 150 1290 230 1380 190"/>
+            <path d="M1120 190 1150 300 1290 230"/>
+            <path d="M350 90 410 150 380 230"/>
+            <path d="M90 630 170 600 210 660"/>
+          </g>
+          <g class="hero__stars" fill="currentColor">
+            <circle cx="1050" cy="120" r="2.2"/><circle cx="1120" cy="190" r="3"/><circle cx="1210" cy="150" r="1.8"/>
+            <circle cx="1290" cy="230" r="2.6"/><circle cx="1380" cy="190" r="1.7"/><circle cx="1150" cy="300" r="2"/>
+            <circle cx="350" cy="90" r="2"/><circle cx="410" cy="150" r="2.6"/><circle cx="380" cy="230" r="1.6"/>
+            <circle cx="90" cy="630" r="2"/><circle cx="170" cy="600" r="1.7"/><circle cx="210" cy="660" r="2.4"/>
+            <circle cx="700" cy="80" r="1.4"/><circle cx="810" cy="250" r="1.2"/><circle cx="640" cy="420" r="1.5"/>
+            <circle cx="1340" cy="520" r="1.5"/><circle cx="70" cy="200" r="1.3"/><circle cx="260" cy="370" r="1.2"/>
+          </g>
+          <path class="hero__orbit" d="M1090 400c180-210 360-160 380 50s-190 330-380 180" fill="none" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="hero__kicker hero-enter">For the turning of the year</p>
+          <h1 class="hero__title" id="hero-title" tabindex="-1">
+            <span class="hero-enter">Happy</span>
+            <span class="hero-enter">New <em>Year,</em></span>
+            <span class="hero__name hero-enter">Houba.</span>
+          </h1>
+          <p class="hero__lede hero-enter">A small book of hours for the year ahead — for the reader, the philosopher, and the quiet mind I hope you keep.</p>
+          <div class="hero__actions hero-enter">
+            <a class="link-arrow" href="#reader"><span>Open the first page</span><svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+            <p class="hand hero__hand">bonne année, aussi <span aria-hidden="true">✦</span></p>
+          </div>
+        </div>
+
+        <div class="hero__visual hero-enter">
+          <div class="roundel" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="roundelPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+              <text><textPath href="#roundelPath" startOffset="0%">A NEW YEAR · A NEW CHAPTER · MMXXVII · </textPath></text>
+              <use href="#i-star8" x="88" y="88" width="24" height="24"/>
+            </svg>
+          </div>
+          <figure class="plate plate--hero parallax">
+            <div class="plate__frame">
+              <picture>
+                <source type="image/webp" srcset="assets/img/houba-city-sm.webp 720w, assets/img/houba-city.webp 1080w" sizes="(max-width: 820px) 88vw, 38vw">
+                <img src="assets/img/houba-city.jpg" width="1080" height="1700" alt="Houba in a white suit on a sunlit city terrace, with towers and palm trees behind her" fetchpriority="high">
+              </picture>
+            </div>
+            <figcaption class="plate__caption"><span>Plate I</span><span>The city, and all the roads ahead</span></figcaption>
+          </figure>
+          <p class="hand hero__note">the whole city<br>is ahead of you</p>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#reader" aria-label="Scroll to Chapter I, The Reader">
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+        <span>turn the page</span>
+      </a>
+    </section>
+
+    <!-- Chapter I: The Reader -->
+    <section class="chapter reader" id="reader" aria-labelledby="reader-title">
+      <div class="wrap">
+        <header class="chapter__head">
+          <p class="chapter__marker reveal"><span class="chapter__roman">I</span><span class="chapter__rule" aria-hidden="true"></span><span>The Reader</span></p>
+          <div class="chapter__headgrid">
+            <h2 id="reader-title" class="reveal">A life made <em>of pages.</em></h2>
+            <p class="chapter__aside reveal">On old stories, new shelves, and the places books keep for us.</p>
+          </div>
+        </header>
+
+        <div class="reader__grid">
+          <div class="reader__copy">
+            <p class="dropcap reveal">You are the kind of person who reads the acknowledgements and wonders about the author's grandmother. You like old stories — the ones with weather in them, letters that arrive too late, and endings that feel like doors.</p>
+            <p class="reveal">May the new year bring you shelves that never run out, sentences that stay with you like old friends, and enough unhurried evenings to get properly lost in them.</p>
+            <blockquote class="margin-note reveal">
+              <svg aria-hidden="true"><use href="#i-quill"/></svg>
+              <span class="hand">Read slowly. The good ones wait for you.</span>
+            </blockquote>
+          </div>
+
+          <figure class="reader__figure reveal">
+            <div class="plate plate--ivy parallax">
+              <div class="plate__frame">
+                <picture>
+                  <source type="image/webp" srcset="assets/img/houba-ivy-sm.webp 720w, assets/img/houba-ivy.webp 1080w" sizes="(max-width: 820px) 86vw, 38vw">
+                  <img src="assets/img/houba-ivy.jpg" width="1080" height="1700" alt="Houba in a black suit leaning against a sunlit stone wall beneath a wall of ivy" loading="lazy">
+                </picture>
+              </div>
+              <figcaption class="plate__caption"><span>Plate II</span><span>Among the ivy, in her own chapter</span></figcaption>
+            </div>
+          </figure>
+        </div>
+
+        <div class="shelf reveal" id="shelf">
+          <div class="shelf__intro">
+            <p class="hand shelf__hand">From the old shelf</p>
+            <h3>Three antique tales, left for you.</h3>
+            <p>No dust jackets, no summaries. Pull a spine from the shelf and a page will open beside it.</p>
+          </div>
+
+          <div class="shelf__body">
+            <div class="shelf__stage">
+              <div class="shelf__books" role="group" aria-label="Choose one of three old books">
+                <button class="spine spine--burgundy" type="button" data-story="clock" aria-expanded="false" aria-controls="folio">
+                  <span class="spine__top" aria-hidden="true">✦</span>
+                  <span class="spine__title">The Clockmaker's Last Hour</span>
+                  <span class="spine__foot" aria-hidden="true">I</span>
+                </button>
+                <button class="spine spine--forest" type="button" data-story="map" aria-expanded="false" aria-controls="folio">
+                  <span class="spine__top" aria-hidden="true">✦</span>
+                  <span class="spine__title">A Map of Forgotten Rooms</span>
+                  <span class="spine__foot" aria-hidden="true">II</span>
+                </button>
+                <button class="spine spine--lapis" type="button" data-story="lighthouse" aria-expanded="false" aria-controls="folio">
+                  <span class="spine__top" aria-hidden="true">✦</span>
+                  <span class="spine__title">Letters from the Lighthouse</span>
+                  <span class="spine__foot" aria-hidden="true">III</span>
+                </button>
+              </div>
+              <div class="shelf__plank" aria-hidden="true"></div>
+            </div>
+
+            <div class="folio" id="folio">
+              <span class="folio__ribbon" aria-hidden="true"></span>
+              <div class="folio__empty" id="folioEmpty">
+                <svg aria-hidden="true"><use href="#i-star8"/></svg>
+                <p class="hand">a page is waiting</p>
+                <span>Choose a book from the shelf.</span>
+              </div>
+
+              <article class="folio__page" data-page="clock" hidden>
+                <p class="folio__no">Folio I</p>
+                <h4>The Clockmaker's Last Hour</h4>
+                <p class="folio__story">In a narrow shop behind the cathedral, a clockmaker built one final clock with thirteen hours. The thirteenth, he said, was for everything that does not fit into a day: a kindness remembered, a question left open, an afternoon that asked for nothing. He wound it once, then gave the key to a girl who still believed that time could be a gift.</p>
+                <p class="folio__note hand">For the year ahead: may you always find a little of the thirteenth hour — for rest, and for wonder.</p>
+              </article>
+
+              <article class="folio__page" data-page="map" hidden>
+                <p class="folio__no">Folio II</p>
+                <h4>A Map of Forgotten Rooms</h4>
+                <p class="folio__story">An old mapmaker spent forty years charting not streets, but rooms: a kitchen that smelled of orange peel, a library where rain tapped on the glass, a station waiting room in which no train ever arrived. “Every life,” she wrote in the margin, “deserves a map of the places that kept it.”</p>
+                <p class="folio__note hand">For the year ahead: may it add rooms to your map that you haven't even imagined yet.</p>
+              </article>
+
+              <article class="folio__page" data-page="lighthouse" hidden>
+                <p class="folio__no">Folio III</p>
+                <h4>Letters from the Lighthouse</h4>
+                <p class="folio__story">Every winter, the lighthouse keeper wrote one letter and sent it nowhere. She folded each into a glass bottle and set it on the windowsill among the stars. “Some words,” she told the light, “are not meant to arrive. They are meant to keep the writer company.”</p>
+                <p class="folio__note hand">For the year ahead: may your words — to others, and to yourself — always be gentle company.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter II: The Philosopher -->
+    <section class="chapter philosopher" id="philosopher" aria-labelledby="philosopher-title">
+      <div class="philosopher__sky" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="wrap">
+        <header class="chapter__head">
+          <p class="chapter__marker reveal"><span class="chapter__roman">II</span><span class="chapter__rule" aria-hidden="true"></span><span>The Philosopher</span></p>
+          <div class="chapter__headgrid">
+            <h2 id="philosopher-title" class="reveal">A mind that asks <em>better questions.</em></h2>
+            <p class="chapter__aside reveal">For the girl who reads between the lines — and then wonders who drew them.</p>
+          </div>
+        </header>
+
+        <div class="philosopher__grid">
+          <figure class="philosopher__figure reveal">
+            <div class="plate plate--sea parallax">
+              <div class="plate__frame">
+                <picture>
+                  <source type="image/webp" srcset="assets/img/houba-sea-sm.webp 720w, assets/img/houba-sea.webp 1080w" sizes="(max-width: 820px) 86vw, 34vw">
+                  <img src="assets/img/houba-sea.jpg" width="1080" height="1700" alt="Houba in a red dress at a restaurant table beside a window, with a winter sea outside" loading="lazy">
+                </picture>
+              </div>
+              <figcaption class="plate__caption"><span>Plate III</span><span>By the winter sea</span></figcaption>
+            </div>
+          </figure>
+
+          <div class="philosopher__content">
+            <p class="reveal">You have always been drawn to the <em>why</em> behind things. The old philosophers knew that the examined life is not a test you pass or fail — it is a conversation you keep returning to. In a loud world, that habit is a kind of shelter.</p>
+            <p class="reveal">May you grow surer of your own voice: not rigid, just rooted. Other people's opinions can be weather; let your judgment be the house. You do not have to argue with every passing cloud.</p>
+
+            <div class="oracle reveal" id="oracle">
+              <div class="oracle__rings" aria-hidden="true">
+                <span class="oracle__ring oracle__ring--outer"></span>
+                <span class="oracle__ring oracle__ring--spin"></span>
+                <span class="oracle__ring oracle__ring--inner"></span>
+                <span class="oracle__tick oracle__tick--n"></span>
+                <span class="oracle__tick oracle__tick--e"></span>
+                <span class="oracle__tick oracle__tick--s"></span>
+                <span class="oracle__tick oracle__tick--w"></span>
+              </div>
+              <div class="oracle__plate">
+                <p class="oracle__label">The Quiet Oracle</p>
+                <blockquote class="oracle__quote" id="oracleQuote">“The soul becomes dyed with the colour of its thoughts.”</blockquote>
+                <p class="oracle__author" id="oracleAuthor">Marcus Aurelius · <span>Meditations, V.16</span></p>
+                <p class="oracle__wish" id="oracleWish">May you be the one who decides which thoughts get to stay.</p>
+              </div>
+              <button class="oracle__btn" id="oracleBtn" type="button">
+                <svg aria-hidden="true"><use href="#i-wheel"/></svg>
+                <span>Turn the wheel</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter III: The Quiet -->
+    <section class="chapter quiet" id="quiet" aria-labelledby="quiet-title">
+      <div class="wrap">
+        <header class="chapter__head">
+          <p class="chapter__marker reveal"><span class="chapter__roman">III</span><span class="chapter__rule" aria-hidden="true"></span><span>The Quiet</span></p>
+          <div class="chapter__headgrid">
+            <h2 id="quiet-title" class="reveal">For the days that feel <em>too loud.</em></h2>
+            <p class="chapter__aside reveal">A pause is not a detour. Sometimes it is the whole way forward.</p>
+          </div>
+        </header>
+
+        <div class="quiet__grid">
+          <div class="quiet__content">
+            <p class="quiet__lead reveal">You carry a lot at once — deadlines, expectations, other people's voices. But you do not have to hold everything at the same time. Tonight, let the year wait outside the door for a minute.</p>
+            <p class="reveal">When the pressure rises, come back to something small and entirely yours: one slow breath, one page, one next step. You have weathered every difficult day so far. That is not luck; that is you.</p>
+
+            <div class="breath reveal" id="breath">
+              <div class="breath__visual" aria-hidden="true">
+                <div class="breath__halo"></div>
+                <div class="breath__orb" id="breathOrb">
+                  <span class="breath__phase" id="breathPhase">breathe</span>
+                  <span class="breath__cycle" id="breathCycle">3 slow cycles</span>
+                </div>
+              </div>
+              <div class="breath__copy">
+                <p class="hand breath__hand">a small ritual for loud days</p>
+                <h3>Breathe with the tide.</h3>
+                <p class="breath__desc" id="breathDesc" aria-live="polite">Four counts in, four to hold, six to let go. Follow the circle, or simply close your eyes and listen to your own breathing.</p>
+                <button class="btn btn--ink" id="breathBtn" type="button">Begin the ritual</button>
+              </div>
+            </div>
+
+            <form class="boat-form reveal" id="boatForm" autocomplete="off" novalidate>
+              <label for="worryInput">If a worry is taking up too much room tonight, set it adrift.</label>
+              <div class="boat-form__row">
+                <input id="worryInput" name="worry" type="text" maxlength="120" placeholder="Write it once, then let it go…" inputmode="text">
+                <button class="btn btn--ink btn--small" type="submit">Fold it into a boat</button>
+              </div>
+              <p class="boat-form__privacy">Nothing you write here leaves this page. It isn't saved or sent anywhere.</p>
+              <div class="boat-sea" id="boatSea" aria-hidden="true">
+                <svg class="boat-sea__tide" viewBox="0 0 900 90" preserveAspectRatio="none">
+                  <path d="M0 44c75-22 150 22 225 0s150-22 225 0 150 22 225 0 150-22 225 0v46H0Z"/>
+                  <path class="boat-sea__tide-back" d="M0 56c75-18 150 18 225 0s150-18 225 0 150 18 225 0 150-18 225 0v34H0Z"/>
+                </svg>
+                <svg class="paper-boat" id="paperBoat" viewBox="0 0 120 82">
+                  <path d="M8 52h104L88 74H32Z" fill="#ead8b6"/>
+                  <path d="M60 8v44H18Z" fill="#fbf2e1"/>
+                  <path d="M60 20v32h32Z" fill="#d2bb94"/>
+                  <path d="M8 52h104l-8 17H16Z" fill="#f5e8d0" opacity=".55"/>
+                </svg>
+              </div>
+              <p class="boat-msg" id="boatMsg" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <figure class="quiet__figure reveal">
+            <div class="plate plate--cafe parallax">
+              <div class="plate__frame">
+                <picture>
+                  <source type="image/webp" srcset="assets/img/houba-cafe-sm.webp 720w, assets/img/houba-cafe.webp 1080w" sizes="(max-width: 820px) 86vw, 38vw">
+                  <img src="assets/img/houba-cafe.jpg" width="1080" height="1696" alt="Houba smiling at a café table with a chocolate dessert and a glass of coffee, surrounded by green palms" loading="lazy">
+                </picture>
+              </div>
+              <figcaption class="plate__caption"><span>Plate IV</span><span>A table, a little light, nowhere else to be</span></figcaption>
+            </div>
+            <aside class="pinned-note">
+              <span class="pinned-note__pin" aria-hidden="true"></span>
+              <p class="hand">You are allowed to rest before you are finished.</p>
+            </aside>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter IV: The Year Ahead -->
+    <section class="chapter finale" id="year" aria-labelledby="year-title">
+      <div class="finale__sky" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="wrap">
+        <header class="chapter__head">
+          <p class="chapter__marker reveal"><span class="chapter__roman">IV</span><span class="chapter__rule" aria-hidden="true"></span><span>The Year Ahead</span></p>
+          <div class="chapter__headgrid">
+            <h2 id="year-title" class="reveal">Six stars for <em>your new year.</em></h2>
+            <p class="chapter__aside reveal">A small constellation of wishes. Light them one by one.</p>
+          </div>
+        </header>
+
+        <div class="constellation reveal" id="constellation">
+          <div class="starmap" id="starmap">
+            <svg class="starmap__svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+              <g class="starmap__dust" fill="currentColor">
+                <circle cx="60" cy="80" r="1.3"/><circle cx="190" cy="480" r="1"/><circle cx="360" cy="70" r="1.4"/>
+                <circle cx="540" cy="490" r="1.1"/><circle cx="720" cy="60" r="1.2"/><circle cx="830" cy="470" r="1.5"/>
+                <circle cx="960" cy="390" r="1.1"/><circle cx="420" cy="390" r="1.2"/><circle cx="150" cy="150" r="1"/>
+                <circle cx="330" cy="330" r="1.1"/><circle cx="690" cy="390" r="1.3"/><circle cx="900" cy="40" r="1"/>
+              </g>
+              <g class="starmap__edges" fill="none" stroke="currentColor" stroke-width="1">
+                <path data-edge="0-1" d="M110 330 250 140"/>
+                <path data-edge="1-2" d="M250 140 430 250"/>
+                <path data-edge="2-3" d="M430 250 600 90"/>
+                <path data-edge="3-4" d="M600 90 760 260"/>
+                <path data-edge="4-5" d="M760 260 900 120"/>
+                <path data-edge="2-5" d="M430 250 900 120" class="starmap__edge--long"/>
+              </g>
+            </svg>
+
+            <button class="star-node" type="button" data-wish="0" style="--x:11%;--y:58.9%" aria-label="Light the star for your studies">
+              <svg aria-hidden="true"><use href="#i-star8"/></svg><span>Studies</span>
+            </button>
+            <button class="star-node" type="button" data-wish="1" style="--x:25%;--y:25%" aria-label="Light the star for your reading">
+              <svg aria-hidden="true"><use href="#i-star8"/></svg><span>Reading</span>
+            </button>
+            <button class="star-node" type="button" data-wish="2" style="--x:43%;--y:44.6%" aria-label="Light the star for your thoughts">
+              <svg aria-hidden="true"><use href="#i-star8"/></svg><span>Thoughts</span>
+            </button>
+            <button class="star-node" type="button" data-wish="3" style="--x:60%;--y:16.1%" aria-label="Light the star for your calm">
+              <svg aria-hidden="true"><use href="#i-star8"/></svg><span>Calm</span>
+            </button>
+            <button class="star-node" type="button" data-wish="4" style="--x:76%;--y:46.4%" aria-label="Light the star for your courage">
+              <svg aria-hidden="true"><use href="#i-star8"/></svg><span>Courage</span>
+            </button>
+            <button class="star-node" type="button" data-wish="5" style="--x:90%;--y:21.4%" aria-label="Light the star for your year">
+              <svg aria-hidden="true"><use href="#i-star8"/></svg><span>Year</span>
+            </button>
+          </div>
+
+          <aside class="wish" id="wish" aria-label="A wish from the constellation">
+            <p class="wish__eyebrow"><span id="wishCount">0</span> of 6 stars lit</p>
+            <p class="wish__label" id="wishLabel">A constellation of small wishes</p>
+            <p class="wish__text" id="wishText" aria-live="polite">Touch a star to let its wish into the light. Each one is for you.</p>
+            <a class="wish__link" id="wishLink" href="#letter" hidden>
+              <span>Your New Year's letter is ready</span>
+              <svg aria-hidden="true"><use href="#i-arrow-down"/></svg>
+            </a>
+            <p class="hand wish__hint" id="wishHint">six stars · six wishes · one year ahead</p>
+          </aside>
+        </div>
+
+        <article class="letter reveal" id="letter" aria-labelledby="letter-title">
+          <div class="letter__crest" aria-hidden="true">
+            <span></span><svg><use href="#i-star8"/></svg><span></span>
+          </div>
+          <p class="hand letter__hand">and so, with all my best wishes —</p>
+          <h2 id="letter-title">Happy New Year, <em>Houba.</em></h2>
+          <div class="letter__body">
+            <p>May the coming year be a good chapter — maybe not a tidy one, but a true one.</p>
+            <p>May you read stories that stay with you, ask questions that open doors, and meet your studies with a steady heart. When other voices get loud, may you hear your own more clearly. And on the days that feel heavy, may you remember that you are allowed to pause, to breathe, and to begin again.</p>
+            <p>You are already more than enough for the year that is waiting.</p>
+          </div>
+          <p class="letter__sign hand">with warmth, and a little stardust</p>
+          <div class="letter__seal" aria-hidden="true"><span>H</span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p class="foot__mark"><svg aria-hidden="true"><use href="#i-star8"/></svg> For Houba Chahmi <span>·</span> MMXXVII</p>
+      <p class="foot__note">A small handmade book. No accounts, no tracking, no noise — only pages.</p>
+      <a class="foot__top" href="#hero">Return to the first page</a>
+    </div>
+  </footer>
+
+  <noscript>
+    <style>
+      .threshold { display: none !important; }
+      body { overflow: auto !important; }
+      .reveal, .hero-enter { opacity: 1 !important; transform: none !important; }
+      .rail, .site-head, .progress { opacity: 1 !important; }
+    </style>
+  </noscript>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
