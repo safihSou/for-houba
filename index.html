@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Happy New Year, Houba — A Book of Hours</title>
-  <meta name="description" content="A small interactive New Year's book of hours for Houba Chahmi: four chapters of stories, philosophy, calm, and wishes for the year ahead.">
+  <meta name="description" content="An interactive New Year's book of hours for Houba Chahmi: stories, philosophy, calm, six wishes — and a little mixtape of raï and chocolat.">
   <meta name="theme-color" content="#0a1124">
   <meta property="og:title" content="Happy New Year, Houba — A Book of Hours">
-  <meta property="og:description" content="A small interactive New Year's book of hours, made for Houba.">
+  <meta property="og:description" content="A small interactive New Year's book of hours for Houba — four chapters and a mixtape.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
@@ -82,7 +82,7 @@
             </div>
             <p class="book__for">A book of hours for</p>
             <p class="book__name">Houba</p>
-            <p class="book__sub">A New Year's wish in four chapters</p>
+            <p class="book__sub">Four chapters, and a mixtape</p>
             <div class="book__rule" aria-hidden="true"></div>
             <p class="book__edition">Chahmi</p>
           </div>
@@ -106,7 +106,7 @@
     </a>
     <div class="site-head__right">
       <span class="site-head__meta" aria-hidden="true">A New Year's Book of Hours</span>
-      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn ambient sound on">
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sound on">
         <svg class="sound-btn__on" aria-hidden="true"><use href="#i-sound-on"/></svg>
         <svg class="sound-btn__off" aria-hidden="true"><use href="#i-sound-off"/></svg>
         <span class="sound-btn__text">Sound off</span>
@@ -120,6 +120,7 @@
     <a href="#reader" class="rail__link" data-rail="reader"><span class="rail__dot"></span><span class="rail__label">I · The Reader</span></a>
     <a href="#philosopher" class="rail__link" data-rail="philosopher"><span class="rail__dot"></span><span class="rail__label">II · The Philosopher</span></a>
     <a href="#quiet" class="rail__link" data-rail="quiet"><span class="rail__dot"></span><span class="rail__label">III · The Quiet</span></a>
+    <a href="#soundtrack" class="rail__link" data-rail="soundtrack"><span class="rail__dot"></span><span class="rail__label">Interlude · Her Music</span></a>
     <a href="#year" class="rail__link" data-rail="year"><span class="rail__dot"></span><span class="rail__label">IV · The Year Ahead</span></a>
   </nav>
 
@@ -416,6 +417,142 @@
       </div>
     </section>
 
+    <!-- Interlude: Her Music -->
+    <section class="chapter soundtrack" id="soundtrack" aria-labelledby="soundtrack-title">
+      <div class="wrap">
+        <header class="chapter__head">
+          <p class="chapter__marker reveal"><span class="chapter__roman" aria-hidden="true">✦</span><span class="chapter__rule" aria-hidden="true"></span><span>Interlude · A Mixtape</span></p>
+          <div class="chapter__headgrid">
+            <h2 id="soundtrack-title" class="reveal">A soundtrack for <em>her year.</em></h2>
+            <p class="chapter__aside reveal">Raï for the radio and a little chocolat for the sweet days. Press play on the mixtape — or go straight to the real songs below.</p>
+          </div>
+        </header>
+
+        <div class="mixtape reveal" id="mixtape">
+          <div class="cassette" id="cassette" aria-hidden="true">
+            <span class="cassette__screw cassette__screw--tl"></span>
+            <span class="cassette__screw cassette__screw--tr"></span>
+            <span class="cassette__screw cassette__screw--bl"></span>
+            <span class="cassette__screw cassette__screw--br"></span>
+            <div class="cassette__shell">
+              <div class="cassette__label">
+                <div class="cassette__row">
+                  <p class="cassette__kicker">For Houba <span>·</span> MMXXVII</p>
+                  <p class="cassette__side" id="trackSide">Side A</p>
+                </div>
+                <div class="cassette__window">
+                  <span class="cassette__reel cassette__reel--l"></span>
+                  <span class="cassette__tape"></span>
+                  <span class="cassette__reel cassette__reel--r"></span>
+                </div>
+                <div class="cassette__row cassette__row--foot">
+                  <p class="cassette__hand hand">a little something for the road</p>
+                  <p class="cassette__stamp">H</p>
+                </div>
+              </div>
+            </div>
+            <div class="cassette__teeth" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="mixtape__body">
+            <p class="hand mixtape__hand">tucked into the back cover —</p>
+            <h3>A mixtape for Houba.</h3>
+            <p class="mixtape__intro">Three pieces, synthesized live in the browser and written for her — not copied from her records. Raï for the bright days, something sweet and sunny for the others, and a quiet pad for the late pages.</p>
+
+            <div class="now" aria-live="polite">
+              <div class="now__top">
+                <p class="now__label" id="nowLabel">Side A · ready when you are</p>
+                <span class="now__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
+              <p class="now__title" id="trackTitle">Raï for Houba</p>
+              <p class="now__desc" id="trackDesc">An original darbuka, mandole and gasba-style groove — written in the spirit of Cheba Warda, note for note our own.</p>
+            </div>
+
+            <div class="tracks" role="group" aria-label="Choose a track">
+              <button class="track-pick" type="button" data-track="rai" aria-pressed="true">
+                <span class="track-pick__no">A1</span>
+                <span class="track-pick__text">
+                  <span class="track-pick__name">Raï for Houba</span>
+                  <span class="track-pick__sub">darbuka · mandole · gasba</span>
+                </span>
+                <span class="track-pick__mark" aria-hidden="true"></span>
+              </button>
+              <button class="track-pick" type="button" data-track="chocolat" aria-pressed="false">
+                <span class="track-pick__no">B1</span>
+                <span class="track-pick__text">
+                  <span class="track-pick__name">Chocolat bounce</span>
+                  <span class="track-pick__sub">marimba · woodblock · shuffle</span>
+                </span>
+                <span class="track-pick__mark" aria-hidden="true"></span>
+              </button>
+              <button class="track-pick" type="button" data-track="hours" aria-pressed="false">
+                <span class="track-pick__no">✦</span>
+                <span class="track-pick__text">
+                  <span class="track-pick__name">Quiet Hours</span>
+                  <span class="track-pick__sub">slow pad · for breathing</span>
+                </span>
+                <span class="track-pick__mark" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="player">
+              <button class="play-btn" id="trackToggle" type="button" aria-pressed="false" aria-label="Play — Raï for Houba">
+                <span class="play-btn__icon" aria-hidden="true"></span>
+                <span class="track-toggle__label">Play</span>
+              </button>
+              <label class="volume" for="volumeRange">
+                <span class="volume__label">Volume</span>
+                <input class="volume__range" id="volumeRange" type="range" min="0" max="100" step="1" value="80">
+              </label>
+              <p class="player__note">off until you press play · no audio files, no tracking</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="playlist reveal" aria-labelledby="playlist-title">
+          <div class="playlist__head">
+            <p class="hand">on her own playlist</p>
+            <h3 id="playlist-title">The real thing, whenever she wants it.</h3>
+            <p>Each card opens on YouTube in a new tab — nothing loads here until you choose.</p>
+          </div>
+          <ul class="playlist__list">
+            <li>
+              <a class="play-card" href="https://www.youtube.com/watch?v=pGTPAaSVrv8" target="_blank" rel="noopener noreferrer" aria-label="Cheba Warda — Galbi Khasah Molah, opens on YouTube in a new tab">
+                <span class="play-card__artist">Cheba Warda</span>
+                <span class="play-card__title">Galbi Khasah Molah</span>
+                <span class="play-card__note">a Cheba Warda favourite — raï-pop in full bloom.</span>
+                <span class="play-card__go">Listen <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="play-card" href="https://www.youtube.com/watch?v=1MM-unand7U" target="_blank" rel="noopener noreferrer" aria-label="Cheba Warda and Tchikou 22 — Gariha Tebrad, official clip, opens on YouTube in a new tab">
+                <span class="play-card__artist">Cheba Warda × Tchikou 22</span>
+                <span class="play-card__title">Gariha Tebrad</span>
+                <span class="play-card__note">a newer anthem — made for singing along badly and joyfully.</span>
+                <span class="play-card__go">Listen <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="play-card" href="https://www.youtube.com/watch?v=MVu2umdIXAc" target="_blank" rel="noopener noreferrer" aria-label="Annie Cordy — Cho Ka Ka O, Chaud Cacao, archive performance, opens on YouTube in a new tab">
+                <span class="play-card__artist">Annie Cordy</span>
+                <span class="play-card__title">Cho Ka Ka O (Chaud Cacao)</span>
+                <span class="play-card__note">the “cho cho chocolat” song — sweet, silly, impossible not to hum.</span>
+                <span class="play-card__go">Listen <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="play-card" href="https://www.youtube.com/watch?v=NuXaPB_KWg8" target="_blank" rel="noopener noreferrer" aria-label="Lartiste featuring Awa Imani — Chocolat, official clip, opens on YouTube in a new tab">
+                <span class="play-card__artist">Lartiste feat. Awa Imani</span>
+                <span class="play-card__title">Chocolat</span>
+                <span class="play-card__note">in case her chocolat song is this one — another kind of sweet.</span>
+                <span class="play-card__go">Listen <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
     <!-- Chapter IV: The Year Ahead -->
     <section class="chapter finale" id="year" aria-labelledby="year-title">
       <div class="finale__sky" aria-hidden="true">
@@ -490,9 +627,11 @@
           <div class="letter__body">
             <p>May the coming year be a good chapter — maybe not a tidy one, but a true one.</p>
             <p>May you read stories that stay with you, ask questions that open doors, and meet your studies with a steady heart. When other voices get loud, may you hear your own more clearly. And on the days that feel heavy, may you remember that you are allowed to pause, to breathe, and to begin again.</p>
+            <p>May it come with a good soundtrack, too — raï for the bright days, and a little chocolat for the sweet ones.</p>
             <p>You are already more than enough for the year that is waiting.</p>
           </div>
           <p class="letter__sign hand">with warmth, and a little stardust</p>
+          <p class="letter__ps">p.s. there is a small mixtape tucked in just before this last chapter — press play whenever the day needs a song.</p>
           <div class="letter__seal" aria-hidden="true"><span>H</span></div>
         </article>
       </div>
@@ -502,7 +641,7 @@
   <footer class="foot">
     <div class="wrap foot__inner">
       <p class="foot__mark"><svg aria-hidden="true"><use href="#i-star8"/></svg> For Houba Chahmi <span>·</span> MMXXVII</p>
-      <p class="foot__note">A small handmade book. No accounts, no tracking, no noise — only pages.</p>
+      <p class="foot__note">A small handmade book. No accounts, no tracking, no noise — only pages, and a little music.</p>
       <a class="foot__top" href="#hero">Return to the first page</a>
     </div>
   </footer>
